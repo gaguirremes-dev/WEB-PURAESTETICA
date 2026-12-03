@@ -1,0 +1,8 @@
+---
+# cPanel Git Version Control: "Deploy HEAD Commit".
+# El repositorio ya vive en /home/puraestetica/public_html (es el propio sitio), asi que
+# no hay nada que copiar. Esta tarea no hace nada: solo cumple el requisito de cPanel
+# (un .cpanel.yml valido) para que el boton Deploy quede habilitado.
+deployment:
+  tasks:
+    - /bin/true

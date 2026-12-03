@@ -11,23 +11,25 @@ Cómo funciona, en corto:
 
 El repositorio **es** `public_html` (cPanel › Git Version Control). Todo archivo versionado y no ignorado queda público en el servidor tras el pull.
 
-Desde la carpeta del sitio:
+**Cómo se trabaja en la práctica:** la dueña NO usa terminal ni comandos de git. Todo el trabajo técnico se hace desde Claude Code en la PC (editar, verificar, commit y push). En cPanel solo se pulsan botones. Los comandos de abajo los ejecuta Claude (o quien mantenga el sitio); se dejan como referencia técnica.
 
-1. `node tools/update-sri.js` (recalcula los hashes SRI en `servicios.html`).
-2. `node tools/check-site.js --local`. Si cambiaste un link, precio o número **a propósito**, antes corre `node tools/check-site.js --update-baseline` y revisa el cambio (`git diff tools/baseline.json`). Nunca lo corras "para que pase".
-3. `git add` / `git commit` / `git push`. El hook `tools/githooks/pre-push` corre `update-sri --check` y `check-site --local` y **bloquea el push** si algo falla (saltar solo con revisión consciente: `git push --no-verify`).
-4. cPanel › **Git Version Control** › tu repositorio › **Update from Remote** (equivale a `git pull` en `public_html`).
-5. Solo si necesitas que un cambio grande se vea de inmediato: mira si cPanel tiene un icono **Cloudflare** y purga la caché desde ahí; si no existe, pide a **soporte de PHSPERU** que purgue la caché (no tenemos acceso a Cloudflare). Para los cambios normales no hace falta: ver la regla de versiones en la sección b.
-6. `node tools/check-site.js --live --mp`. Debe terminar con **0 FAIL** y sin avisos "NOT DEPLOYED".
+Pasos:
+
+1. *(Claude, en la PC)* `node tools/update-sri.js` (recalcula los hashes SRI en `servicios.html` y sube el `?v=N` de los scripts de pago si cambiaron).
+2. *(Claude)* `node tools/check-site.js --local`. Si se cambió un link, precio o número **a propósito**, antes `node tools/check-site.js --update-baseline` y revisar el cambio (`git diff tools/baseline.json`). Nunca correrlo "para que pase".
+3. *(Claude)* `git add` / `git commit` / `git push`. El hook `tools/githooks/pre-push` corre `update-sri --check` y `check-site --local` y **bloquea el push** si algo falla.
+4. *(Dueña, en cPanel)* **Git Version Control** › tu repositorio › **Manage** › pestaña **Pull or Deploy** › **Update from Remote**. Después, si el botón está habilitado, **Deploy HEAD Commit** (el `.cpanel.yml` del repo no copia nada: el repositorio ya es `public_html`, así que el deploy solo confirma el estado).
+5. *(Dueña)* Si ves que algo sigue viejo, mira si cPanel tiene un icono **Cloudflare** para purgar la caché; si no, pide a **soporte de PHSPERU** que purgue la caché de Cloudflare (no hay acceso a Cloudflare). Para cambios normales no hace falta: ver la regla de versiones en la sección b.
+6. *(Dueña avisa a Claude)* "Ya actualicé": Claude corre `node tools/check-site.js --live --mp` y reporta. Debe dar **0 FAIL** y sin avisos "NOT DEPLOYED".
 
 Notas:
-- **Activar el hook** (local a cada clon, no viaja con el repo): `git config core.hooksPath tools/githooks`. Desactivar: `git config --unset core.hooksPath`.
-- **Update from Remote falla** si el árbol de trabajo del servidor tiene cambios locales o archivos sin versionar que chocan con los entrantes. En cPanel › Terminal: `cd ~/public_html && git status` y `git diff`. Revisa antes de decidir; nunca uses `git reset --hard` ni `git clean` sin mirar qué se pierde (cambios no explicados en el servidor pueden ser una intrusión: ver sección e).
+- **Hook del push** (local a la copia de la PC, no viaja con el repo): `git config core.hooksPath tools/githooks`. Desactivar: `git config --unset core.hooksPath`.
+- **Si "Update from Remote" muestra un error** (por ejemplo "local changes would be overwritten"), significa que en el servidor hay un archivo modificado o sin versionar que choca con los entrantes. **No hace falta terminal**: haz una captura o copia el texto rojo del error y pásaselo a Claude; se decide qué hacer (normalmente basta ajustar o borrar ese archivo desde cPanel › **Administrador de archivos** o preparar los archivos para subirlos a mano). No borres nada a ciegas: un cambio inexplicable en el servidor puede ser una intrusión (ver sección e).
 - **Rollback**: en tu PC `git revert <commit>` + `git push`, luego Update from Remote (y, si hace falta verlo ya, purga de caché vía cPanel/soporte PHSPERU, ver sección b).
 - `.gitattributes` marca `assets/js/*.js` y `assets/vendor/*` como `-text`: Git no convierte saltos de línea, así los bytes del servidor son idénticos a los hasheados (SRI y baseline). No lo quites.
 - **Exposición pública**: `tools/`, `.gitattributes` y `.gitignore` llegan al servidor, pero `tools/.htaccess` y `.htaccess` los bloquean (403/404). `.well-known/security.txt` debe seguir público. Si el repo de GitHub es público, `tools/baseline.json` y estos documentos también lo son: mantén el repo **privado** o acéptalo.
-- **`.git` dentro de `public_html` debe seguir bloqueado**: `/.git/HEAD` responde 403/404 (verificado en vivo: 403). Revísalo tras cada despliegue con `curl -I https://puraestetica.com/.git/HEAD`.
-- Subida manual (solo si alguna vez no se usa Git): por **SFTP** o FTP en modo **BINARIO**; el modo ASCII cambia los saltos de línea, rompe el SRI y desactiva los pagos (es por diseño). `tools/build-deploy.ps1` (opcional/legado) genera un `dist\` para ese caso.
+- **`.git` dentro de `public_html` debe seguir bloqueado**: `/.git/HEAD` responde 403/404 (verificado en vivo: 403). Claude lo comprueba tras cada despliegue con una petición a `https://puraestetica.com/.git/HEAD`.
+- Subida manual (solo si Update from Remote falla y hay que usar el Administrador de archivos de cPanel): subir en modo **BINARIO** (el modo ASCII cambia los saltos de línea, rompe el SRI y desactiva los pagos; es por diseño). `tools/build-deploy.ps1` (opcional/legado) genera una carpeta `dist\` con solo los archivos del sitio para ese caso.
 
 ## b) Hosting PHSPERU, Cloudflare y caché
 
@@ -44,7 +46,7 @@ El dominio y el hosting están en **PHSPERU**. Delante del sitio hay una capa de
 
 - Activar **2FA** en el panel del hosting y usar contraseñas únicas y largas.
 - Eliminar las cuentas FTP que no uses (el despliegue es por Git; si subes a mano, solo SFTP).
-- Poner permisos de solo lectura a los archivos de pagos: `chmod 444 assets/js/pagos-data.js assets/js/pagos.js` (vuelve a `644` solo al actualizarlos, y regresa a `444`).
+- Opcional: poner permisos de solo lectura a los archivos de pagos desde cPanel › Administrador de archivos › clic derecho › **Change Permissions** (`444` en `assets/js/pagos-data.js` y `assets/js/pagos.js`). Si lo haces y "Update from Remote" da error al actualizarlos, vuelve a `644`, actualiza y regresa a `444`.
 - Revisar de vez en cuando los archivos nuevos o modificados en el servidor.
 
 ## d) Mercado Pago
@@ -57,7 +59,7 @@ El dominio y el hosting están en **PHSPERU**. Delante del sitio hay una capa de
 ## e) Si `check-site` falla o los botones desaparecen sin razón
 
 1. **No mandes a clientes a pagar** y no despaches pedidos nuevos hasta aclararlo.
-2. Restaura con `git revert`/commit bueno conocido, push + Update from Remote, y pide purgar la caché (icono Cloudflare en cPanel o soporte PHSPERU). En cPanel › Terminal revisa `cd ~/public_html && git status` por archivos modificados en el servidor.
+2. Pide a Claude que restaure el último commit bueno conocido (`git revert` + push), luego **Update from Remote** en cPanel, y pide purgar la caché (icono Cloudflare en cPanel o soporte PHSPERU). En cPanel › **Administrador de archivos** revisa si hay archivos modificados o desconocidos (fechas recientes) en `public_html` y pásale la lista a Claude.
 3. **Cambia todas las credenciales**: hosting/SFTP/cPanel (PHSPERU), Mercado Pago, correo.
 4. Revisa en Mercado Pago la actividad reciente y los cobros que no correspondan.
 5. Avisa a tus clientes **solo desde el WhatsApp oficial** (984 266 0085) y pídeles que ignoren cualquier otro enlace.
