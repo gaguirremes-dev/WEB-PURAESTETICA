@@ -31,7 +31,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <!-- TailwindCSS compilado -->
   <link rel="stylesheet" href="assets/css/tailwind.min.css?v=3" />
-  <link rel="stylesheet" href="assets/css/main.css?v=4" />
+  <link rel="stylesheet" href="assets/css/main.css?v=5" />
 </head>
 
 <body class="overflow-x-hidden">
@@ -82,8 +82,8 @@
     <!-- Hero -->
     <section style="background:var(--color-darker);padding:10rem 0 5rem;position:relative;overflow:hidden;">
       <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%, rgba(201,158,72,0.1) 0%, transparent 65%);" aria-hidden="true"></div>
-      <div class="container" style="position:relative;z-index:1;display:flex;align-items:stretch;gap:4rem;">
-        <div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;">
+      <div class="container page-hero-grid" style="position:relative;z-index:1;">
+        <div class="page-hero-text">
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <a href="index.html">Inicio</a>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
@@ -94,7 +94,7 @@
           <div class="gold-line reveal"></div>
           <p class="section-subtitle section-subtitle-light reveal">Contáctanos por WhatsApp, correo o visítanos en nuestra clínica en la Zona Hotelera de Cancún.</p>
         </div>
-        <div style="flex:1;min-width:0;position:relative;overflow:hidden;border-radius:var(--radius-md);box-shadow:0 20px 60px rgba(0,0,0,0.4);">
+        <div class="page-hero-media">
           <img src="assets/images/Contacto/contacto.webp" alt="Contacto Pura Estética" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block;" loading="lazy" />
         </div>
       </div>
@@ -115,7 +115,7 @@
             </p>
 
             <form class="contact-form" action="#" novalidate>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;">
+              <div class="form-row-2">
                 <div class="form-group">
                   <label class="form-label" for="nombre">Nombre completo <span style="color:var(--color-gold);">*</span></label>
                   <input type="text" id="nombre" name="nombre" class="form-input" placeholder="Tu nombre" required autocomplete="name" />

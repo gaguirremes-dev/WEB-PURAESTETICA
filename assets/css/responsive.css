@@ -113,3 +113,63 @@
   .md\:text-center { text-align: center; }
   .md\:text-center .gold-line { margin-left: auto; margin-right: auto; }
 }
+
+/* ============================================================
+   MOBILE FIXES — hero de página interna + áreas táctiles
+   (cualquier ajuste aquí exige subir ?v= de responsive.css en main.css
+   y de main.css en las 7 páginas: los assets se cachean 1 año)
+   ============================================================ */
+
+/* Hero de página interna: texto + foto (servicios, contacto).
+   Escritorio = idéntico al layout anterior (flex, gap 4rem). */
+.page-hero-grid { display: flex; align-items: stretch; gap: 4rem; }
+.page-hero-text {
+  flex: 1; min-width: 0;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.page-hero-media {
+  flex: 1; min-width: 0;
+  position: relative; overflow: hidden;
+  border-radius: var(--radius-md);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+
+/* Móvil: apilar texto arriba y foto abajo (títulos nunca se recortan) */
+@media (max-width: 767px) {
+  .page-hero-grid { flex-direction: column; gap: 2.5rem; }
+  .page-hero-media { flex: none; width: 100%; height: 280px; }
+}
+
+/* Áreas táctiles >= 44px y espaciados en móvil */
+@media (max-width: 1023px) {
+  .hamburger {
+    min-width: 44px; min-height: 44px;
+    align-items: center; justify-content: center;
+    padding: 0; margin-right: -9px;
+  }
+}
+@media (max-width: 767px) {
+  .nav-logo { min-height: 44px; }
+  .breadcrumb { margin-bottom: 1.5rem; }
+  .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
+  .service-card-link { min-height: 44px; }
+  .contact-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .trabajo-tabs .trabajo-tab { min-height: 44px; }
+  .footer-link { display: flex; align-items: center; min-height: 44px; margin-bottom: 0; }
+  .footer-social a { width: 44px; height: 44px; }
+  .mobile-menu-close { width: 44px; height: 44px; }
+
+  /* Menos aire vertical entre CTA final y pie de página */
+  section.cta-section { padding: var(--space-lg) 0; }
+  .footer { padding-top: var(--space-lg); }
+}
+@media (max-width: 639px) {
+  /* El botón flotante de WhatsApp no tapa la última línea del pie */
+  .footer { padding-bottom: 5.5rem; }
+}
+
+/* Formulario de contacto: nombre + teléfono en 2 columnas; apilados en móvil estrecho */
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+@media (max-width: 479px) {
+  .form-row-2 { grid-template-columns: 1fr; }
+}

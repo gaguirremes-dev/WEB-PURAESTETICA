@@ -10,7 +10,7 @@
 @import 'variables.css';
 @import 'animations.css';
 @import 'components.css?v=4';
-@import 'responsive.css';
+@import 'responsive.css?v=5';
 
 /* ── 3. Fuentes self-hosted (@font-face después de @import) ─ */
 
