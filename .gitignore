@@ -2,3 +2,13 @@ node_modules/
 pura-estetica/node_modules/
 .DS_Store
 *.log
+
+# Datos internos (no desplegar)
+*.xlsx
+/*.xlsx
+/*.xls
+/*.docx
+/*.doc
+/*.jpeg
+/.atl/
+/dist/

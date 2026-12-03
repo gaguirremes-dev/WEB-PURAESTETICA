@@ -1,0 +1,6 @@
+Self-hosted vendor files (downloaded from cdn.jsdelivr.net, 2026-12-02)
+gsap 3.12.5 | swiper 11.2.10 (resolved from swiper@11)
+gsap.min.js  sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt  72214 bytes
+ScrollTrigger.min.js  sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d  43380 bytes
+swiper-bundle.min.js  sha384-2UI1PfnXFjVMQ7/ZDEF70CR943oH3v6uZrFQGGqJYlvhh4g6z6uVktxYbOlAczav  154597 bytes
+swiper-bundle.min.css  sha384-gAPqlBuTCdtVcYt9ocMOYWrnBZ4XSL6q+4eXqwNycOr4iFczhNKtnYhF3NEXJM51  18454 bytes

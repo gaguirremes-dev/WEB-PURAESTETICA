@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/tailwind.min.css?v=3" />
-  <link rel="stylesheet" href="assets/css/main.css?v=3" />
+  <link rel="stylesheet" href="assets/css/main.css?v=4" />
 </head>
 
 <body class="overflow-x-hidden">
@@ -98,12 +98,12 @@
 
         <!-- Tabs de navegación -->
         <div class="trabajo-tabs reveal" role="tablist" aria-label="Filtrar por tratamiento">
-          <button class="trabajo-tab active" role="tab" aria-selected="true"  aria-controls="panel-labios"         onclick="switchTab(this,'panel-labios')">Aumento de Labios</button>
-          <button class="trabajo-tab"        role="tab" aria-selected="false" aria-controls="panel-botox"          onclick="switchTab(this,'panel-botox')">Botox</button>
-          <button class="trabajo-tab"        role="tab" aria-selected="false" aria-controls="panel-armonizacion"   onclick="switchTab(this,'panel-armonizacion')">Armonización Facial</button>
-          <button class="trabajo-tab"        role="tab" aria-selected="false" aria-controls="panel-rinolips"       onclick="switchTab(this,'panel-rinolips')">Rinolips</button>
-          <button class="trabajo-tab"        role="tab" aria-selected="false" aria-controls="panel-rinomodelacion" onclick="switchTab(this,'panel-rinomodelacion')">Rinomodelación</button>
-          <button class="trabajo-tab"        role="tab" aria-selected="false" aria-controls="panel-hidrolipo"      onclick="switchTab(this,'panel-hidrolipo')">Hidrolipoescultura</button>
+          <button class="trabajo-tab active" role="tab" aria-selected="true"  aria-controls="panel-labios"         data-panel="panel-labios">Aumento de Labios</button>
+          <button class="trabajo-tab"        role="tab" aria-selected="false" aria-controls="panel-botox"          data-panel="panel-botox">Botox</button>
+          <button class="trabajo-tab"        role="tab" aria-selected="false" aria-controls="panel-armonizacion"   data-panel="panel-armonizacion">Armonización Facial</button>
+          <button class="trabajo-tab"        role="tab" aria-selected="false" aria-controls="panel-rinolips"       data-panel="panel-rinolips">Rinolips</button>
+          <button class="trabajo-tab"        role="tab" aria-selected="false" aria-controls="panel-rinomodelacion" data-panel="panel-rinomodelacion">Rinomodelación</button>
+          <button class="trabajo-tab"        role="tab" aria-selected="false" aria-controls="panel-hidrolipo"      data-panel="panel-hidrolipo">Hidrolipoescultura</button>
         </div>
 
         <!-- ── AUMENTO DE LABIOS ───────────────────────────── -->
@@ -193,13 +193,13 @@
 
             <div class="ba-static-pair">
               <div class="ba-static-img">
-                <img src="assets/images/Inicio/Antes%20-%20Despu%C3%A9s/RINOLIPS/Antes_RINOLIPS.webp"
+                <img src="assets/images/Inicio/Antes%20-%20Despu%C3%A9s/RINOLIPS/Antes_RINOLIPS.webp?v=2"
                      alt="Antes — Rinolips — Pura Estética Cancún"
                      loading="lazy" />
                 <span class="ba-static-label">Antes</span>
               </div>
               <div class="ba-static-img">
-                <img src="assets/images/Inicio/Antes%20-%20Despu%C3%A9s/RINOLIPS/Despu%C3%A9s_RINOLIPS.webp"
+                <img src="assets/images/Inicio/Antes%20-%20Despu%C3%A9s/RINOLIPS/Despu%C3%A9s_RINOLIPS.webp?v=2"
                      alt="Después — Rinolips — Pura Estética Cancún"
                      loading="lazy" />
                 <span class="ba-static-label after">Después</span>
@@ -215,7 +215,7 @@
 
             <div class="ba-static-pair">
               <div class="ba-static-img">
-                <img src="assets/images/Inicio/Antes%20-%20Despu%C3%A9s/RINOMODELACI%C3%93N/antes_RINOMODELACI%C3%93N.webp"
+                <img src="assets/images/Inicio/Antes%20-%20Despu%C3%A9s/RINOMODELACI%C3%93N/antes_RINOMODELACI%C3%93N.webp?v=2"
                      alt="Antes — Rinomodelación — Pura Estética Cancún"
                      loading="lazy" />
                 <span class="ba-static-label">Antes</span>
@@ -230,13 +230,13 @@
 
             <div class="ba-static-pair">
               <div class="ba-static-img">
-                <img src="assets/images/Inicio/Antes%20-%20Despu%C3%A9s/RINOMODELACI%C3%93N/antes2_RINOMODELACI%C3%93N.webp"
+                <img src="assets/images/Inicio/Antes%20-%20Despu%C3%A9s/RINOMODELACI%C3%93N/antes2_RINOMODELACI%C3%93N.webp?v=2"
                      alt="Antes — Rinomodelación resultado 2 — Pura Estética Cancún"
                      loading="lazy" />
                 <span class="ba-static-label">Antes</span>
               </div>
               <div class="ba-static-img">
-                <img src="assets/images/Inicio/Antes%20-%20Despu%C3%A9s/RINOMODELACI%C3%93N/despues2_RINOMODELACI%C3%93N.webp"
+                <img src="assets/images/Inicio/Antes%20-%20Despu%C3%A9s/RINOMODELACI%C3%93N/despues2_RINOMODELACI%C3%93N.webp?v=2"
                      alt="Después — Rinomodelación resultado 2 — Pura Estética Cancún"
                      loading="lazy" />
                 <span class="ba-static-label after">Después</span>
@@ -245,13 +245,13 @@
 
             <div class="ba-static-pair">
               <div class="ba-static-img">
-                <img src="assets/images/Inicio/Antes%20-%20Despu%C3%A9s/RINOMODELACI%C3%93N/antes3_RINOMODELACI%C3%93N.webp"
+                <img src="assets/images/Inicio/Antes%20-%20Despu%C3%A9s/RINOMODELACI%C3%93N/antes3_RINOMODELACI%C3%93N.webp?v=2"
                      alt="Antes — Rinomodelación resultado 3 — Pura Estética Cancún"
                      loading="lazy" />
                 <span class="ba-static-label">Antes</span>
               </div>
               <div class="ba-static-img">
-                <img src="assets/images/Inicio/Antes%20-%20Despu%C3%A9s/RINOMODELACI%C3%93N/despues3_RINOMODELACI%C3%93N.webp"
+                <img src="assets/images/Inicio/Antes%20-%20Despu%C3%A9s/RINOMODELACI%C3%93N/despues3_RINOMODELACI%C3%93N.webp?v=2"
                      alt="Después — Rinomodelación resultado 3 — Pura Estética Cancún"
                      loading="lazy" />
                 <span class="ba-static-label after">Después</span>
@@ -260,13 +260,13 @@
 
             <div class="ba-static-pair">
               <div class="ba-static-img">
-                <img src="assets/images/Inicio/Antes%20-%20Despu%C3%A9s/RINOMODELACI%C3%93N/antes4_RINOMODELACI%C3%93N.webp"
+                <img src="assets/images/Inicio/Antes%20-%20Despu%C3%A9s/RINOMODELACI%C3%93N/antes4_RINOMODELACI%C3%93N.webp?v=2"
                      alt="Antes — Rinomodelación resultado 4 — Pura Estética Cancún"
                      loading="lazy" />
                 <span class="ba-static-label">Antes</span>
               </div>
               <div class="ba-static-img">
-                <img src="assets/images/Inicio/Antes%20-%20Despu%C3%A9s/RINOMODELACI%C3%93N/despues4_RINOMODELACI%C3%93N.webp"
+                <img src="assets/images/Inicio/Antes%20-%20Despu%C3%A9s/RINOMODELACI%C3%93N/despues4_RINOMODELACI%C3%93N.webp?v=2"
                      alt="Después — Rinomodelación resultado 4 — Pura Estética Cancún"
                      loading="lazy" />
                 <span class="ba-static-label after">Después</span>
@@ -412,25 +412,12 @@
     <span>WhatsApp</span>
   </a>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/gsap.min.js?v=1" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js?v=1" defer></script>
 
   <script type="module" src="assets/js/main.js?v=3" defer></script>
 
-  <script>
-    function switchTab(btn, panelId) {
-      document.querySelectorAll('.trabajo-tab').forEach(function(t) {
-        t.classList.remove('active');
-        t.setAttribute('aria-selected', 'false');
-      });
-      document.querySelectorAll('.trabajo-panel').forEach(function(p) {
-        p.classList.remove('active');
-      });
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
-      document.getElementById(panelId).classList.add('active');
-    }
-  </script>
+  <script src="assets/js/trabajo-tabs.js?v=1" defer></script>
 
 </body>
 </html>

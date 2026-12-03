@@ -1,0 +1,10 @@
+# Los hashes SRI y tools/baseline.json se calculan sobre los bytes exactos:
+# ninguna conversion de saltos de linea (ni autocrlf) puede tocar estos archivos.
+assets/js/*.js -text
+assets/vendor/*.js -text
+assets/vendor/*.css -text
+assets/js/pagos-data.js -text
+assets/js/pagos.js -text
+
+# Hook de git: siempre LF (se ejecuta con sh)
+tools/githooks/* text eol=lf

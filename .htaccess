@@ -31,6 +31,18 @@ ServerSignature Off
   RewriteCond %{HTTP_USER_AGENT} GPTBot [NC,OR]
   RewriteCond %{HTTP_USER_AGENT} CCBot [NC]
   RewriteRule .* - [F,L]
+
+  # Defensa adicional: denegar archivos/directorios ocultos (excepto /.well-known/)
+  RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
+  # Denegar carpetas internas (no son parte del sitio)
+  RewriteRule ^(tools|dist|docs|openspec|node_modules)(/|$) - [F,L]
+</IfModule>
+
+# Defensa adicional: carpetas de control de versiones / herramientas -> 404
+<IfModule mod_alias.c>
+  RedirectMatch 404 /\.(git|atl|svn|hg|idea|vscode)(/|$)
+  # Carpetas internas versionadas en Git (llegan a public_html con el pull): 404
+  RedirectMatch 404 ^/(tools|dist|docs|openspec)(/|$)
 </IfModule>
 
 # ── Caché de archivos (Optimización de Ancho de Banda) ────
@@ -47,16 +59,43 @@ ServerSignature Off
     Header set Cache-Control "max-age=31536000, public"
   </FilesMatch>
 
+  # Scripts de pagos (fijados con SRI): revalidar siempre; un pagos.js cacheado 1 año con el HTML nuevo
+  # rompería el hash SRI y desactivaría los pagos. Debe ir DESPUES de la regla de 1 año para ganarle.
+  <FilesMatch "^pagos(-data)?\.js$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+
   # Security headers
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
-  Header always set X-XSS-Protection "1; mode=block"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
-  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(self)"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+
+  # CSP ENFORZADA (parcial, bajo riesgo): bloquea cualquier script inline o de terceros
+  # (inyeccion XSS que cambie links de pago), plugins, <base> y formularios hacia otros destinos.
+  # Convive con la politica Report-Only de abajo (que sigue siendo la completa, solo informativa).
+  # OJO Cloudflare (no administrable por la duena): el beacon de Web Analytics
+  # (static.cloudflareinsights.com) y similares quedan bloqueados por esta CSP (avisos inofensivos
+  # en consola). Rocket Loader no afecta a los scripts de pago (data-cfasync="false").
+  # Rutas del mismo origen como /cdn-cgi/ si estan permitidas por 'self'.
+  Header always set Content-Security-Policy "script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self' https://wa.me"
+
+  # CSP en modo REPORT-ONLY (no bloquea; solo avisa en la consola del navegador).
+  # Para activarla: cambiar "Content-Security-Policy-Report-Only" por "Content-Security-Policy".
+  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; media-src 'self'; frame-src https://www.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; frame-ancestors 'self'"
 </IfModule>
 
 # ── Proteger archivos sensibles ──────────────────────────
-<FilesMatch "\.(htaccess|htpasswd|env|json|yml|yaml|md|log|sh|sql)$">
+<FilesMatch "\.(htaccess|htpasswd|env|json|yml|yaml|md|log|sh|sql|xlsx|xls|csv)$">
+  Order Allow,Deny
+  Deny from all
+</FilesMatch>
+
+# Documentos, comprimidos, respaldos y originales (no son parte del sitio)
+<FilesMatch "\.(docx?|pptx?|zip|rar|7z|tar|gz|bak|old|orig|save|swp|tmp|lock|jpeg|psd|ai|url|ya?ml|ini|inc|dist|ps1)$">
   Order Allow,Deny
   Deny from all
 </FilesMatch>
@@ -72,6 +111,12 @@ ServerSignature Off
   Order Deny,Allow
   Allow from all
 </FilesMatch>
+
+# Endpoint de correo DESACTIVADO (el formulario solo usa WhatsApp). Para reactivarlo: ver forms/contact-handler.php
+<Files "contact-handler.php">
+  Order Allow,Deny
+  Deny from all
+</Files>
 
 # ── Custom error pages ───────────────────────────────────
 ErrorDocument 404 /index.html

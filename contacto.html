@@ -31,7 +31,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <!-- TailwindCSS compilado -->
   <link rel="stylesheet" href="assets/css/tailwind.min.css?v=3" />
-  <link rel="stylesheet" href="assets/css/main.css?v=3" />
+  <link rel="stylesheet" href="assets/css/main.css?v=4" />
 </head>
 
 <body class="overflow-x-hidden">
@@ -114,7 +114,7 @@
               Cuéntanos qué tratamiento te interesa y te responderemos a la brevedad para confirmar tu cita.
             </p>
 
-            <form class="contact-form" action="forms/contact-handler.php" method="POST" novalidate>
+            <form class="contact-form" action="#" novalidate>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;">
                 <div class="form-group">
                   <label class="form-label" for="nombre">Nombre completo <span style="color:var(--color-gold);">*</span></label>
@@ -150,14 +150,13 @@
                 <span class="form-error" style="display:none;font-size:0.75rem;color:#c0392b;margin-top:4px;"></span>
               </div>
 
-              <!-- Honeypot anti-spam -->
-              <input type="text" name="_honeypot" style="display:none;" tabindex="-1" autocomplete="off" />
-
               <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
                 Enviar mensaje
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
               </button>
+              <p class="form-note">Al enviar se abrirá WhatsApp con estos datos. Consulta nuestro <a href="privacidad.html">Aviso de Privacidad</a>.</p>
             </form>
+            <noscript><p class="form-note">Para enviarnos tus datos activa JavaScript o escríbenos directamente por <a href="https://wa.me/529842660085" target="_blank" rel="noopener">WhatsApp</a>.</p></noscript>
           </div>
 
           <!-- Info de contacto -->
@@ -188,7 +187,7 @@
                 </div>
                 <div>
                   <p style="font-family:var(--font-body);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--color-gold);margin-bottom:0.4rem;">WhatsApp</p>
-                  <a href="https://wa.me/529842660085" target="_blank" rel="noopener" style="font-family:var(--font-body);font-size:0.9rem;color:var(--color-darker);text-decoration:none;transition:color 0.25s;" onmouseover="this.style.color='var(--color-gold)'" onmouseout="this.style.color='var(--color-darker)'">984 266 0085</a>
+                  <a href="https://wa.me/529842660085" target="_blank" rel="noopener" class="contact-link">984 266 0085</a>
                 </div>
               </div>
 
@@ -198,7 +197,7 @@
                 </div>
                 <div>
                   <p style="font-family:var(--font-body);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--color-gold);margin-bottom:0.4rem;">Email</p>
-                  <a href="mailto:puraestetica.cancun@gmail.com" style="font-family:var(--font-body);font-size:0.9rem;color:var(--color-darker);text-decoration:none;transition:color 0.25s;" onmouseover="this.style.color='var(--color-gold)'" onmouseout="this.style.color='var(--color-darker)'">puraestetica.cancun@gmail.com</a>
+                  <a href="mailto:puraestetica.cancun@gmail.com" class="contact-link">puraestetica.cancun@gmail.com</a>
                 </div>
               </div>
 
@@ -222,7 +221,7 @@
                 </div>
                 <div>
                   <p style="font-family:var(--font-body);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--color-gold);margin-bottom:0.4rem;">Instagram</p>
-                  <a href="https://www.instagram.com/puraestetica.mx" target="_blank" rel="noopener" style="font-family:var(--font-body);font-size:0.9rem;color:var(--color-darker);text-decoration:none;transition:color 0.25s;" onmouseover="this.style.color='var(--color-gold)'" onmouseout="this.style.color='var(--color-darker)'">@puraestetica.mx</a>
+                  <a href="https://www.instagram.com/puraestetica.mx" target="_blank" rel="noopener" class="contact-link">@puraestetica.mx</a>
                 </div>
               </div>
 
@@ -258,12 +257,13 @@
             title="Ubicación de Pura Estética en Cancún"
             allowfullscreen=""
             loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
+            referrerpolicy="strict-origin-when-cross-origin"
+            sandbox="allow-scripts allow-same-origin allow-popups"
             aria-label="Mapa de ubicación de Pura Estética Cancún">
           </iframe>
         </div>
         <div class="text-center" style="margin-top:1.5rem;">
-          <a href="https://maps.app.goo.gl/pysRAx4auBP2MzyE8?g_st=iw" target="_blank" rel="noopener" class="btn btn-ghost">
+          <a href="https://maps.app.goo.gl/pysRAx4auBP2MzyE8" target="_blank" rel="noopener" class="btn btn-ghost">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
             Abrir en Google Maps
           </a>
@@ -350,9 +350,9 @@
     <span>WhatsApp</span>
   </a>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+  <script src="assets/vendor/gsap.min.js?v=1" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js?v=1" defer></script>
+  <script src="assets/vendor/swiper-bundle.min.js?v=1" defer></script>
   <script type="module" src="assets/js/main.js?v=3" defer></script>
 </body>
 </html>

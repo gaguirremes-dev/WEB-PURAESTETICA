@@ -92,10 +92,14 @@ export function initAnimations() {
   // Requiere SplitType o manual
   document.querySelectorAll('[data-split]').forEach((el) => {
     const text = el.innerText;
-    el.innerHTML = text
-      .split('')
-      .map((c) => `<span class="char" style="display:inline-block">${c === ' ' ? '&nbsp;' : c}</span>`)
-      .join('');
+    el.textContent = '';
+    text.split('').forEach((c) => {
+      const span = document.createElement('span');
+      span.className = 'char';
+      span.style.display = 'inline-block';
+      span.textContent = c === ' ' ? ' ' : c;
+      el.appendChild(span);
+    });
     gsap.from(el.querySelectorAll('.char'), {
       opacity: 0,
       y: 20,

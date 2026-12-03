@@ -771,3 +771,28 @@
   border: 1px solid var(--color-gold);
   color: var(--color-gold);
 }
+
+/* Enlaces de contacto (contacto.html): hover/focus sin handlers inline */
+.contact-link {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--color-darker);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+.contact-link:hover,
+.contact-link:focus-visible {
+  color: var(--color-gold);
+}
+.form-note {
+  margin-top: 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: #5f5a55;
+  text-align: center;
+}
+.form-note a {
+  color: #6b5320;
+  text-decoration: underline;
+}

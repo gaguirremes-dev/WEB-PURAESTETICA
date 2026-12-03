@@ -1,0 +1,4 @@
+Contact: mailto:puraestetica.cancun@gmail.com
+Expires: 2027-12-31T23:59:00Z
+Preferred-Languages: es, en
+Canonical: https://puraestetica.com/.well-known/security.txt

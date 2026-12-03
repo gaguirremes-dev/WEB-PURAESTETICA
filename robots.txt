@@ -11,10 +11,6 @@ Disallow: /
 User-agent: *
 Allow: /
 
-# Bloquear solo áreas sin valor SEO
-Disallow: /forms/
-Disallow: /node_modules/
-
 # Sitemap principal (en raíz para máxima compatibilidad)
 Sitemap: https://puraestetica.com/sitemap.xml
 
