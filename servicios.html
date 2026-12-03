@@ -33,8 +33,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <!-- TailwindCSS compilado -->
   <link rel="stylesheet" href="assets/css/tailwind.min.css?v=3" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-  <link rel="stylesheet" href="assets/css/main.css?v=3" />
+  <link rel="stylesheet" href="assets/vendor/swiper-bundle.min.css?v=1" />
+  <link rel="stylesheet" href="assets/css/main.css?v=4" />
+  <link rel="stylesheet" href="assets/css/pagos.css?v=5" />
 
   <script type="application/ld+json">
   {
@@ -102,7 +103,7 @@
     <!-- Page hero -->
     <section style="background:var(--color-darker);padding:10rem 0 5rem;position:relative;overflow:hidden;" aria-label="Servicios hero">
       <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%, rgba(201,158,72,0.1) 0%, transparent 65%);" aria-hidden="true"></div>
-      <div class="container" style="position:relative;z-index:1;display:flex;align-items:stretch;gap:4rem;">
+      <div class="container page-hero-grid" style="position:relative;z-index:1;display:flex;align-items:stretch;gap:4rem;">
         <div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;">
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <a href="index.html">Inicio</a>
@@ -116,8 +117,44 @@
             Cada tratamiento en Pura Estética está diseñado para realzar tu belleza natural con la más alta tecnología médica y un enfoque completamente personalizado.
           </p>
         </div>
-        <div style="flex:1;min-width:0;position:relative;overflow:hidden;border-radius:var(--radius-md);box-shadow:0 20px 60px rgba(0,0,0,0.4);">
+        <div class="page-hero-media" style="flex:1;min-width:0;position:relative;overflow:hidden;border-radius:var(--radius-md);box-shadow:0 20px 60px rgba(0,0,0,0.4);">
           <img src="assets/images/Servicios/servicio.webp" alt="Servicios Pura Estética" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO COMPRAR -->
+    <section id="como-comprar" class="section" style="background:var(--color-light);" aria-label="Cómo comprar">
+      <div class="container">
+        <div class="reveal" style="margin-bottom:2.5rem;">
+          <p class="section-tag">Reserva en línea</p>
+          <h2 class="section-title">Cómo comprar</h2>
+          <div class="gold-line"></div>
+          <p class="section-subtitle" style="max-width:600px;">Paga tu tratamiento desde aquí en tres pasos sencillos. Nuestro equipo confirmará tu pago y agendará tu cita.</p>
+        </div>
+        <div class="pago-howto-grid stagger-group">
+          <div class="pago-howto-card stagger-item">
+            <span class="pago-howto-num" aria-hidden="true">1</span>
+            <h3>Elige tu tratamiento y opción</h3>
+            <p>Busca tu tratamiento, toca “Pagar y reservar” y selecciona la opción que quieres.</p>
+          </div>
+          <div class="pago-howto-card stagger-item">
+            <span class="pago-howto-num" aria-hidden="true">2</span>
+            <h3>Pago procesado por Mercado Pago</h3>
+            <p>Te llevamos a Mercado Pago para que pagues con el medio que prefieras.</p>
+          </div>
+          <div class="pago-howto-card stagger-item">
+            <span class="pago-howto-num" aria-hidden="true">3</span>
+            <h3>Envíanos tu comprobante por WhatsApp</h3>
+            <p>Mándanos tu comprobante y agendamos tu cita.</p>
+          </div>
+        </div>
+        <p class="pago-howto-foot">Todos los tratamientos están sujetos a evaluación previa. Si prefieres que te valoremos antes de pagar, usa “Agendar consulta” en cada tratamiento.</p>
+        <p class="pago-unavailable">El pago en línea no está disponible por el momento. Para agendar tu cita escríbenos por <a href="https://wa.me/529842660085" target="_blank" rel="noopener">WhatsApp</a>.</p>
+        <div class="pago-official" role="note">
+          <h3 class="pago-official-title">Canales oficiales</h3>
+          <p>WhatsApp <a href="https://wa.me/529842660085" target="_blank" rel="noopener">984 266 0085</a> · Correo <a href="mailto:puraestetica.cancun@gmail.com">puraestetica.cancun@gmail.com</a></p>
+          <p>Si recibes un mensaje o enlace de pago que no venga de estos canales, no pagues y avísanos.</p>
         </div>
       </div>
     </section>
@@ -140,46 +177,188 @@
             <div style="padding:2rem 2rem 2.5rem;display:flex;flex-direction:column;gap:0.8rem;flex:1;">
               <h3 style="font-family:var(--font-heading);font-size:1.35rem;color:var(--color-darker);line-height:1.3;">Hidraface Premium</h3>
               <div style="width:35px;height:1px;background:var(--color-gold);"></div>
-              <p style="font-family:var(--font-body);font-size:0.88rem;color:#6b6560;line-height:1.75;flex:1;">Facial premium con tecnología de hidrodermoabrasión que limpia profundamente, elimina impurezas e hidrata la piel al instante, logrando una renovación efectiva, suave y sin dolor.</p>
-              <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+el+Hidraface+Premium" class="btn btn-ghost" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:0.5rem;">Agendar consulta</a>
+              <p style="font-family:var(--font-body);font-size:0.88rem;color:#6b6560;line-height:1.75;flex:1;">Facial premium con tecnología de hidrodermoabrasión que extrae las impurezas del rostro a la vez que lo hidrata, logrando renovarlo sin dolor y de manera efectiva.</p>
+              <details class="pago-incluye">
+                <summary>Qué incluye</summary>
+                <ul>
+                  <li>Hidropeeling</li>
+                  <li>Ultrasonido</li>
+                  <li>Radiofrecuencia</li>
+                  <li>Oxygen</li>
+                  <li>Máscara ópera LED</li>
+                  <li>Martillo frío</li>
+                  <li>Mascarilla de colágeno</li>
+                  <li>Limpieza facial profunda</li>
+                  <li>Cremas dermatológicas</li>
+                </ul>
+                <p class="pago-regalo">Regalo: presoterapia incluida en tu sesión</p>
+              </details>
+              <div class="pago-meta">
+                <p class="pago-precio" data-pago-precio="hidraface-premium"></p>
+                <p class="pago-nota" data-pago-nota="hidraface-premium"></p>
+              </div>
+              <div class="pago-actions">
+                <button type="button" class="btn btn-primary" data-pago="hidraface-premium">Pagar y reservar</button>
+                <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+el+Hidraface+Premium" class="btn btn-ghost" target="_blank" rel="noopener">Agendar consulta</a>
+              </div>
             </div>
           </article>
 
           <article class="stagger-item" style="background:var(--color-light);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;">
             <div style="width:100%;height:220px;overflow:hidden;background:var(--color-darker);">
-              <img data-src="assets/images/Servicios/Tratamientos%20Faciales/Hidraface%20Luxury.webp" src="assets/images/Servicios/Tratamientos%20Faciales/Hidraface%20Luxury.webp" alt="Hidraface Luxury — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
+              <img data-src="assets/images/Servicios/Tratamientos%20Faciales/Hidraface%20Luxury.webp?v=2" src="assets/images/Servicios/Tratamientos%20Faciales/Hidraface%20Luxury.webp?v=2" alt="Hidraface Luxury — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
             </div>
             <div style="padding:2rem 2rem 2.5rem;display:flex;flex-direction:column;gap:0.8rem;flex:1;">
               <h3 style="font-family:var(--font-heading);font-size:1.35rem;color:var(--color-darker);line-height:1.3;">Hidraface Luxury</h3>
               <div style="width:35px;height:1px;background:var(--color-gold);"></div>
-              <p style="font-family:var(--font-body);font-size:0.88rem;color:#6b6560;line-height:1.75;flex:1;">Experiencia facial luxury que combina hidrodermoabrasión, peeling químico y activos hidratantes de alta gama como ácido hialurónico y vitamina C. Limpia, renueva e ilumina la piel desde la primera sesión.</p>
-              <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+el+Hidraface+Luxury" class="btn btn-ghost" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:0.5rem;">Agendar consulta</a>
+              <p style="font-family:var(--font-body);font-size:0.88rem;color:#6b6560;line-height:1.75;flex:1;">Facial premium con hidrodermoabrasión que limpia, exfolia, extrae impurezas, hidrata y protege con antioxidantes. Ideal para todo tipo de piel.</p>
+              <details class="pago-incluye">
+                <summary>Qué incluye</summary>
+                <ul>
+                  <li>Jabón y exfoliante</li>
+                  <li>Hidrodermoabrasión con tres soluciones</li>
+                  <li>Peeling ligero (ácido glicólico y salicílico)</li>
+                  <li>Extracción de puntos negros</li>
+                  <li>Nutrición con ácido hialurónico y vitaminas</li>
+                  <li>Máscara LED ópera</li>
+                  <li>Ultrasonido para estimular colágeno y elastina</li>
+                  <li>Pistola de oxígeno para hidratación profunda</li>
+                </ul>
+                <p class="pago-regalo">Regalo: presoterapia incluida en tu sesión</p>
+              </details>
+              <div class="pago-meta">
+                <p class="pago-precio" data-pago-precio="hidraface-luxury"></p>
+                <p class="pago-nota" data-pago-nota="hidraface-luxury"></p>
+              </div>
+              <div class="pago-actions">
+                <button type="button" class="btn btn-primary" data-pago="hidraface-luxury">Pagar y reservar</button>
+                <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+el+Hidraface+Luxury" class="btn btn-ghost" target="_blank" rel="noopener">Agendar consulta</a>
+              </div>
             </div>
           </article>
 
           <article class="stagger-item" style="background:var(--color-light);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;">
             <div style="width:100%;height:220px;overflow:hidden;background:var(--color-darker);">
-              <img data-src="assets/images/Servicios/Tratamientos%20Faciales/Cutis%20de%20Porcelana.webp" src="assets/images/Servicios/Tratamientos%20Faciales/Cutis%20de%20Porcelana.webp" alt="Cutis de Porcelana — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
+              <img data-src="assets/images/Servicios/Tratamientos%20Faciales/Cutis%20de%20Porcelana.webp?v=2" src="assets/images/Servicios/Tratamientos%20Faciales/Cutis%20de%20Porcelana.webp?v=2" alt="Cutis de Porcelana — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
             </div>
             <div style="padding:2rem 2rem 2.5rem;display:flex;flex-direction:column;gap:0.8rem;flex:1;">
               <h3 style="font-family:var(--font-heading);font-size:1.35rem;color:var(--color-darker);line-height:1.3;">Cutis de Porcelana</h3>
               <div style="width:35px;height:1px;background:var(--color-gold);"></div>
-              <p style="font-family:var(--font-body);font-size:0.88rem;color:#6b6560;line-height:1.75;flex:1;">Tratamiento de renovación celular que mejora la textura, luminosidad e hidratación de la piel, estimulando la producción de colágeno y elastina para resultados duraderos.</p>
-              <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+el+Cutis+de+Porcelana" class="btn btn-ghost" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:0.5rem;">Agendar consulta</a>
+              <p style="font-family:var(--font-body);font-size:0.88rem;color:#6b6560;line-height:1.75;flex:1;">Facial premium de renovación total de la piel que actúa a nivel celular: limpieza profunda, hidratación y recuperación de luminosidad y suavidad. Ideal para mejorar la calidad de la piel a largo plazo gracias a la estimulación de colágeno y elastina.</p>
+              <details class="pago-incluye">
+                <summary>Qué incluye</summary>
+                <ul>
+                  <li>Limpieza facial profunda</li>
+                  <li>Cóctel de vitaminas</li>
+                  <li>Plasma rico en plaquetas (PRP)</li>
+                  <li>Dermapen rostro</li>
+                  <li>Mascarilla vampiro</li>
+                </ul>
+                <p class="pago-regalo">Regalo: presoterapia incluida en tu sesión</p>
+              </details>
+              <div class="pago-meta">
+                <p class="pago-precio" data-pago-precio="cutis-porcelana"></p>
+                <p class="pago-nota" data-pago-nota="cutis-porcelana"></p>
+              </div>
+              <div class="pago-actions">
+                <button type="button" class="btn btn-primary" data-pago="cutis-porcelana">Pagar y reservar</button>
+                <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+el+Cutis+de+Porcelana" class="btn btn-ghost" target="_blank" rel="noopener">Agendar consulta</a>
+              </div>
             </div>
           </article>
 
           <article class="stagger-item" style="background:var(--color-light);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;">
             <div style="width:100%;height:220px;overflow:hidden;background:var(--color-darker);">
-              <img data-src="assets/images/Servicios/Tratamientos%20Faciales/PDRN%20de%20Salm%C3%B3n.webp" src="assets/images/Servicios/Tratamientos%20Faciales/PDRN%20de%20Salm%C3%B3n.webp" alt="PDRN de Salmón facial — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
+              <img data-src="assets/images/Servicios/Tratamientos%20Faciales/PDRN%20de%20Salm%C3%B3n.webp?v=2" src="assets/images/Servicios/Tratamientos%20Faciales/PDRN%20de%20Salm%C3%B3n.webp?v=2" alt="PDRN de Salmón facial — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
             </div>
             <div style="padding:2rem 2rem 2.5rem;display:flex;flex-direction:column;gap:0.8rem;flex:1;">
               <h3 style="font-family:var(--font-heading);font-size:1.35rem;color:var(--color-darker);line-height:1.3;">PDRN de Salmón</h3>
               <div style="width:35px;height:1px;background:var(--color-gold);"></div>
               <p style="font-family:var(--font-body);font-size:0.88rem;color:#6b6560;line-height:1.75;flex:1;">Tratamiento regenerativo que revitaliza la piel, mejora firmeza, hidratación y líneas finas. Incluye Dermapen con PDRN de salmón, mascarilla hidratante y terapia LED.</p>
-              <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+el+PDRN+de+Salm%C3%B3n+facial" class="btn btn-ghost" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:0.5rem;">Agendar consulta</a>
+              <div class="pago-meta">
+                <p class="pago-precio" data-pago-precio="pdrn-facial"></p>
+                <p class="pago-nota" data-pago-nota="pdrn-facial"></p>
+              </div>
+              <div class="pago-actions">
+                <button type="button" class="btn btn-primary" data-pago="pdrn-facial">Pagar y reservar</button>
+                <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+el+PDRN+de+Salm%C3%B3n+facial" class="btn btn-ghost" target="_blank" rel="noopener">Agendar consulta</a>
+              </div>
             </div>
           </article>
+
+          <article class="stagger-item" style="background:var(--color-light);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;">
+            <div style="width:100%;height:220px;overflow:hidden;background:var(--color-darker);">
+              <img data-src="assets/images/Servicios/Tratamientos%20Faciales/Diamond%20Glow.webp" src="assets/images/Servicios/Tratamientos%20Faciales/Diamond%20Glow.webp" alt="Diamond Glow — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
+            </div>
+            <div style="padding:2rem 2rem 2.5rem;display:flex;flex-direction:column;gap:0.8rem;flex:1;">
+              <h3 style="font-family:var(--font-heading);font-size:1.35rem;color:var(--color-darker);line-height:1.3;">Diamond Glow</h3>
+              <div style="width:35px;height:1px;background:var(--color-gold);"></div>
+              <p style="font-family:var(--font-body);font-size:0.88rem;color:#6b6560;line-height:1.75;flex:1;">Facial premium de limpieza profunda, renovación e hidratación, diseñado para lucir una piel radiante, suave y luminosa; ideal para prepararse para un evento especial. Ayuda a mejorar la textura de la piel, eliminar impurezas y recuperar su luminosidad natural.</p>
+              <details class="pago-incluye">
+                <summary>Qué incluye</summary>
+                <ul>
+                  <li>Limpieza facial profunda y aromaterapia</li>
+                  <li>Peeling químico personalizado</li>
+                  <li>Dermaplaning</li>
+                  <li>Extracción de comedones</li>
+                  <li>Hidrofacial</li>
+                  <li>Cóctel de activos con ultrasonido</li>
+                  <li>Mascarilla de colágeno</li>
+                  <li>Martillo frío y máscara LED</li>
+                  <li>Sérum e hidratación facial</li>
+                  <li>Masaje de drenaje linfático</li>
+                  <li>Protector solar e hidratación de labios</li>
+                </ul>
+                <p class="pago-regalo">Regalo: presoterapia incluida en tu sesión</p>
+              </details>
+              <div class="pago-meta">
+                <p class="pago-precio" data-pago-precio="diamond-glow"></p>
+                <p class="pago-nota" data-pago-nota="diamond-glow"></p>
+              </div>
+              <div class="pago-actions">
+                <button type="button" class="btn btn-primary" data-pago="diamond-glow">Pagar y reservar</button>
+                <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+el+Diamond+Glow" class="btn btn-ghost" target="_blank" rel="noopener">Agendar consulta</a>
+              </div>
+            </div>
+          </article>
+
+
+          <article class="stagger-item" style="background:var(--color-light);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;">
+            <div style="width:100%;height:220px;overflow:hidden;background:var(--color-darker);">
+              <img data-src="assets/images/Servicios/Tratamientos%20Faciales/Pura%20Glow.webp" src="assets/images/Servicios/Tratamientos%20Faciales/Pura%20Glow.webp" alt="Pura Glow — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
+            </div>
+            <div style="padding:2rem 2rem 2.5rem;display:flex;flex-direction:column;gap:0.8rem;flex:1;">
+              <h3 style="font-family:var(--font-heading);font-size:1.35rem;color:var(--color-darker);line-height:1.3;">Pura Glow</h3>
+              <div style="width:35px;height:1px;background:var(--color-gold);"></div>
+              <p style="font-family:var(--font-body);font-size:0.88rem;color:#6b6560;line-height:1.75;flex:1;">Nuestro exclusivo facial diseñado para limpiar, renovar e iluminar la piel, combinando exfoliación química, extracción profunda, hidratación intensiva y productos profesionales para lograr un rostro más fresco, suave y radiante.</p>
+              <details class="pago-incluye">
+                <summary>Qué incluye</summary>
+                <ul>
+                  <li>Aromaterapia relajante</li>
+                  <li>Higiene profunda de la piel</li>
+                  <li>Exfoliación con peeling químico</li>
+                  <li>Extracción de comedones (puntos negros)</li>
+                  <li>Alta frecuencia para ayudar a desinflamar y oxigenar la piel</li>
+                  <li>Microdermoabrasión para mejorar textura y luminosidad</li>
+                  <li>Cápsulas Hydra O2 Shine &amp; Rehydrate (favorecen hidratación, elasticidad y brillo natural desde el interior)</li>
+                  <li>Tónico de hamamelis aplicado con pistola de oxígeno</li>
+                  <li>Máscara LED</li>
+                  <li>Masajes drenantes faciales</li>
+                  <li>Sérum, crema, contorno hidratante de ojos y labios y protector solar de la marca profesional Mesoestetic</li>
+                </ul>
+                <p class="pago-regalo">Regalo: presoterapia incluida en tu sesión</p>
+              </details>
+              <div class="pago-meta">
+                <p class="pago-precio" data-pago-precio="pura-glow"></p>
+                <p class="pago-nota" data-pago-nota="pura-glow"></p>
+              </div>
+              <div class="pago-actions">
+                <button type="button" class="btn btn-primary" data-pago="pura-glow">Pagar y reservar</button>
+                <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+el+Pura+Glow" class="btn btn-ghost" target="_blank" rel="noopener">Agendar consulta</a>
+              </div>
+            </div>
+          </article>
+
 
         </div>
       </div>
@@ -204,45 +383,93 @@
               <h3 style="font-family:var(--font-heading);font-size:1.35rem;color:var(--color-darker);line-height:1.3;">Aumento de Labios</h3>
               <div style="width:35px;height:1px;background:var(--color-gold);"></div>
               <p style="font-family:var(--font-body);font-size:0.88rem;color:#6b6560;line-height:1.75;flex:1;">Define, hidrata y aporta volumen a los labios con resultados naturales y armónicos. Técnicas personalizadas: Russian Lips, Boom Lips y técnica mixta.</p>
-              <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+el+aumento+de+labios" class="btn btn-ghost" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:0.5rem;">Agendar consulta</a>
+              <div class="pago-meta">
+                <p class="pago-precio" data-pago-precio="aumento-labios"></p>
+                <p class="pago-nota" data-pago-nota="aumento-labios"></p>
+              </div>
+              <div class="pago-actions">
+                <button type="button" class="btn btn-primary" data-pago="aumento-labios">Pagar y reservar</button>
+                <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+el+aumento+de+labios" class="btn btn-ghost" target="_blank" rel="noopener">Agendar consulta</a>
+              </div>
             </div>
           </article>
 
           <article class="stagger-item" style="background:var(--color-white);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;">
             <div style="width:100%;height:220px;overflow:hidden;background:var(--color-darker);">
-              <img data-src="assets/images/Servicios/%C3%81cido%20Hialur%C3%B3nico/Rinomodelaci%C3%B3n.webp" src="assets/images/Servicios/%C3%81cido%20Hialur%C3%B3nico/Rinomodelaci%C3%B3n.webp" alt="Rinomodelación — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
+              <img data-src="assets/images/Servicios/%C3%81cido%20Hialur%C3%B3nico/Rinomodelaci%C3%B3n.webp?v=2" src="assets/images/Servicios/%C3%81cido%20Hialur%C3%B3nico/Rinomodelaci%C3%B3n.webp?v=2" alt="Rinomodelación — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
             </div>
             <div style="padding:2rem 2rem 2.5rem;display:flex;flex-direction:column;gap:0.8rem;flex:1;">
               <h3 style="font-family:var(--font-heading);font-size:1.35rem;color:var(--color-darker);line-height:1.3;">Rinomodelación</h3>
               <div style="width:35px;height:1px;background:var(--color-gold);"></div>
               <p style="font-family:var(--font-body);font-size:0.88rem;color:#6b6560;line-height:1.75;flex:1;">Procedimiento no quirúrgico que mejora el perfil y la forma de la nariz mediante ácido hialurónico, logrando mayor armonía facial sin cirugía.</p>
-              <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+la+rinomodelaci%C3%B3n" class="btn btn-ghost" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:0.5rem;">Agendar consulta</a>
+              <div class="pago-meta">
+                <p class="pago-precio" data-pago-precio="rinomodelacion"></p>
+                <p class="pago-nota" data-pago-nota="rinomodelacion"></p>
+              </div>
+              <div class="pago-actions">
+                <button type="button" class="btn btn-primary" data-pago="rinomodelacion">Pagar y reservar</button>
+                <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+la+rinomodelaci%C3%B3n" class="btn btn-ghost" target="_blank" rel="noopener">Agendar consulta</a>
+              </div>
             </div>
           </article>
 
           <article class="stagger-item" style="background:var(--color-white);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;">
             <div style="width:100%;height:220px;overflow:hidden;background:var(--color-darker);">
-              <img data-src="assets/images/Servicios/%C3%81cido%20Hialur%C3%B3nico/Armonizaci%C3%B3n%20Facial.webp" src="assets/images/Servicios/%C3%81cido%20Hialur%C3%B3nico/Armonizaci%C3%B3n%20Facial.webp" alt="Armonización Facial — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
+              <img data-src="assets/images/Servicios/%C3%81cido%20Hialur%C3%B3nico/Armonizaci%C3%B3n%20Facial.webp?v=2" src="assets/images/Servicios/%C3%81cido%20Hialur%C3%B3nico/Armonizaci%C3%B3n%20Facial.webp?v=2" alt="Armonización Facial — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
             </div>
             <div style="padding:2rem 2rem 2.5rem;display:flex;flex-direction:column;gap:0.8rem;flex:1;">
               <h3 style="font-family:var(--font-heading);font-size:1.35rem;color:var(--color-darker);line-height:1.3;">Armonización Facial</h3>
               <div style="width:35px;height:1px;background:var(--color-gold);"></div>
               <p style="font-family:var(--font-body);font-size:0.88rem;color:#6b6560;line-height:1.75;flex:1;">Tratamiento diseñado para definir, equilibrar y resaltar los rasgos faciales, mejorando la simetría y estructura del rostro de forma natural.</p>
-              <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+la+armonizaci%C3%B3n+facial" class="btn btn-ghost" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:0.5rem;">Agendar consulta</a>
+              <div class="pago-meta">
+                <p class="pago-precio" data-pago-precio="armonizacion-facial"></p>
+                <p class="pago-nota" data-pago-nota="armonizacion-facial"></p>
+              </div>
+              <div class="pago-actions">
+                <button type="button" class="btn btn-primary" data-pago="armonizacion-facial">Pagar y reservar</button>
+                <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+la+armonizaci%C3%B3n+facial" class="btn btn-ghost" target="_blank" rel="noopener">Agendar consulta</a>
+              </div>
             </div>
           </article>
 
           <article class="stagger-item" style="background:var(--color-white);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;">
             <div style="width:100%;height:220px;overflow:hidden;background:var(--color-darker);">
-              <img data-src="assets/images/Servicios/%C3%81cido%20Hialur%C3%B3nico/Rinolips.webp" src="assets/images/Servicios/%C3%81cido%20Hialur%C3%B3nico/Rinolips.webp" alt="Rinolips — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
+              <img data-src="assets/images/Servicios/%C3%81cido%20Hialur%C3%B3nico/Rinolips.webp?v=2" src="assets/images/Servicios/%C3%81cido%20Hialur%C3%B3nico/Rinolips.webp?v=2" alt="Rinolips — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
             </div>
             <div style="padding:2rem 2rem 2.5rem;display:flex;flex-direction:column;gap:0.8rem;flex:1;">
               <h3 style="font-family:var(--font-heading);font-size:1.35rem;color:var(--color-darker);line-height:1.3;">Rinolips</h3>
               <div style="width:35px;height:1px;background:var(--color-gold);"></div>
               <p style="font-family:var(--font-body);font-size:0.88rem;color:#6b6560;line-height:1.75;flex:1;">Combinación de rinomodelación y aumento de labios para armonizar el perfil facial, mejorar proporciones y realzar la belleza natural del rostro.</p>
-              <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+el+Rinolips" class="btn btn-ghost" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:0.5rem;">Agendar consulta</a>
+              <div class="pago-meta">
+                <p class="pago-precio" data-pago-precio="rinolips"></p>
+                <p class="pago-nota" data-pago-nota="rinolips"></p>
+              </div>
+              <div class="pago-actions">
+                <button type="button" class="btn btn-primary" data-pago="rinolips">Pagar y reservar</button>
+                <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+el+Rinolips" class="btn btn-ghost" target="_blank" rel="noopener">Agendar consulta</a>
+              </div>
             </div>
           </article>
+
+          <article class="stagger-item" style="background:var(--color-white);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;">
+            <div style="width:100%;height:220px;overflow:hidden;background:var(--color-darker);">
+              <img data-src="assets/images/Servicios/%C3%81cido%20Hialur%C3%B3nico/Aumento%20de%20Gl%C3%BAteos.webp" src="assets/images/Servicios/%C3%81cido%20Hialur%C3%B3nico/Aumento%20de%20Gl%C3%BAteos.webp" alt="Aumento de Glúteos — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
+            </div>
+            <div style="padding:2rem 2rem 2.5rem;display:flex;flex-direction:column;gap:0.8rem;flex:1;">
+              <h3 style="font-family:var(--font-heading);font-size:1.35rem;color:var(--color-darker);line-height:1.3;">Aumento de Glúteos</h3>
+              <div style="width:35px;height:1px;background:var(--color-gold);"></div>
+              <p style="font-family:var(--font-body);font-size:0.88rem;color:#6b6560;line-height:1.75;flex:1;">Aumento de glúteos con ácido hialurónico, disponible en presentaciones de 4 u 8 frascos. La cantidad la define el médico en tu valoración.</p>
+              <div class="pago-meta">
+                <p class="pago-precio" data-pago-precio="aumento-gluteos"></p>
+                <p class="pago-nota" data-pago-nota="aumento-gluteos"></p>
+              </div>
+              <div class="pago-actions">
+                <button type="button" class="btn btn-primary" data-pago="aumento-gluteos">Pagar y reservar</button>
+                <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+el+aumento+de+gl%C3%BAteos" class="btn btn-ghost" target="_blank" rel="noopener">Agendar consulta</a>
+              </div>
+            </div>
+          </article>
+
 
         </div>
       </div>
@@ -261,61 +488,116 @@
 
           <article class="stagger-item" style="background:var(--color-light);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;">
             <div style="width:100%;height:220px;overflow:hidden;background:var(--color-darker);">
-              <img data-src="assets/images/Servicios/Anti-Age/Bioestimuladores%20de%20Col%C3%A1geno.webp" src="assets/images/Servicios/Anti-Age/Bioestimuladores%20de%20Col%C3%A1geno.webp" alt="Bioestimuladores de Colágeno — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
+              <img data-src="assets/images/Servicios/Anti-Age/Bioestimuladores%20de%20Col%C3%A1geno.webp?v=2" src="assets/images/Servicios/Anti-Age/Bioestimuladores%20de%20Col%C3%A1geno.webp?v=2" alt="Bioestimuladores de Colágeno — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
             </div>
             <div style="padding:2rem 2rem 2.5rem;display:flex;flex-direction:column;gap:0.8rem;flex:1;">
               <h3 style="font-family:var(--font-heading);font-size:1.35rem;color:var(--color-darker);line-height:1.3;">Bioestimuladores de Colágeno</h3>
               <div style="width:35px;height:1px;background:var(--color-gold);"></div>
-              <p style="font-family:var(--font-body);font-size:0.88rem;color:#6b6560;line-height:1.75;flex:1;">Profhilo, Sculptra y Radiesse: tratamientos que estimulan el colágeno para mejorar la firmeza, elasticidad y rejuvenecer la piel naturalmente.</p>
-              <a href="https://wa.me/529842660085?text=Hola%2C+me+interesan+los+bioestimuladores+de+col%C3%A1geno" class="btn btn-ghost" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:0.5rem;">Agendar consulta</a>
+              <p style="font-family:var(--font-body);font-size:0.88rem;color:#6b6560;line-height:1.75;flex:1;">Radiesse, Juvelook, Profhilo y Profhilo Structura: tratamientos que estimulan el colágeno para mejorar la firmeza, elasticidad y rejuvenecer la piel naturalmente.</p>
+              <div class="pago-meta">
+                <p class="pago-precio" data-pago-precio="bioestimuladores"></p>
+                <p class="pago-nota" data-pago-nota="bioestimuladores"></p>
+              </div>
+              <div class="pago-actions">
+                <button type="button" class="btn btn-primary" data-pago="bioestimuladores">Pagar y reservar</button>
+                <a href="https://wa.me/529842660085?text=Hola%2C+me+interesan+los+bioestimuladores+de+col%C3%A1geno" class="btn btn-ghost" target="_blank" rel="noopener">Agendar consulta</a>
+              </div>
             </div>
           </article>
 
           <article id="botox" class="stagger-item" style="background:var(--color-light);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;">
             <div style="width:100%;height:220px;overflow:hidden;background:var(--color-darker);">
-              <img data-src="assets/images/Servicios/Anti-Age/Botox.webp" src="assets/images/Servicios/Anti-Age/Botox.webp" alt="Botox — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
+              <img data-src="assets/images/Servicios/Anti-Age/Botox.webp?v=2" src="assets/images/Servicios/Anti-Age/Botox.webp?v=2" alt="Botox — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
             </div>
             <div style="padding:2rem 2rem 2.5rem;display:flex;flex-direction:column;gap:0.8rem;flex:1;">
               <h3 style="font-family:var(--font-heading);font-size:1.35rem;color:var(--color-darker);line-height:1.3;">Botox</h3>
               <div style="width:35px;height:1px;background:var(--color-gold);"></div>
               <p style="font-family:var(--font-body);font-size:0.88rem;color:#6b6560;line-height:1.75;flex:1;">Relaja los músculos faciales para suavizar arrugas y prevenir líneas de expresión, logrando un rostro más fresco y rejuvenecido. Duración: 4 a 6 meses.</p>
-              <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+el+Botox" class="btn btn-ghost" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:0.5rem;">Agendar consulta</a>
+              <div class="pago-meta">
+                <p class="pago-precio" data-pago-precio="botox"></p>
+                <p class="pago-nota" data-pago-nota="botox"></p>
+              </div>
+              <div class="pago-actions">
+                <button type="button" class="btn btn-primary" data-pago="botox">Pagar y reservar</button>
+                <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+el+Botox" class="btn btn-ghost" target="_blank" rel="noopener">Agendar consulta</a>
+              </div>
             </div>
           </article>
 
           <article class="stagger-item" style="background:var(--color-light);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;">
             <div style="width:100%;height:220px;overflow:hidden;background:var(--color-darker);">
-              <img data-src="assets/images/Servicios/Anti-Age/PDRN%20de%20Salm%C3%B3n.webp" src="assets/images/Servicios/Anti-Age/PDRN%20de%20Salm%C3%B3n.webp" alt="NCTF HA 135 — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
+              <img data-src="assets/images/Servicios/Anti-Age/PDRN%20de%20Salm%C3%B3n.webp?v=2" src="assets/images/Servicios/Anti-Age/PDRN%20de%20Salm%C3%B3n.webp?v=2" alt="NCTF HA 135 — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
             </div>
             <div style="padding:2rem 2rem 2.5rem;display:flex;flex-direction:column;gap:0.8rem;flex:1;">
               <h3 style="font-family:var(--font-heading);font-size:1.35rem;color:var(--color-darker);line-height:1.3;">NCTF HA 135</h3>
               <div style="width:35px;height:1px;background:var(--color-gold);"></div>
               <p style="font-family:var(--font-body);font-size:0.88rem;color:#6b6560;line-height:1.75;flex:1;">El biorevitalizador por excelencia. Combina ácido hialurónico + 54 activos para hidratar pieles sin luminosidad y tratar flacidez y arrugas superficiales.</p>
-              <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+el+NCTF+HA+135" class="btn btn-ghost" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:0.5rem;">Agendar consulta</a>
+              <div class="pago-meta">
+                <p class="pago-precio" data-pago-precio="nctf-ha-135"></p>
+                <p class="pago-nota" data-pago-nota="nctf-ha-135"></p>
+              </div>
+              <div class="pago-actions">
+                <button type="button" class="btn btn-primary" data-pago="nctf-ha-135">Pagar y reservar</button>
+                <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+el+NCTF+HA+135" class="btn btn-ghost" target="_blank" rel="noopener">Agendar consulta</a>
+              </div>
             </div>
           </article>
 
           <article id="bioestimuladores" class="stagger-item" style="background:var(--color-light);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;">
             <div style="width:100%;height:220px;overflow:hidden;background:var(--color-darker);">
-              <img data-src="assets/images/Servicios/Anti-Age/NCTF%20HA%20135.webp" src="assets/images/Servicios/Anti-Age/NCTF%20HA%20135.webp" alt="PDRN de Salmón antiage — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
+              <img data-src="assets/images/Servicios/Anti-Age/NCTF%20HA%20135.webp?v=2" src="assets/images/Servicios/Anti-Age/NCTF%20HA%20135.webp?v=2" alt="PDRN de Salmón antiage — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
             </div>
             <div style="padding:2rem 2rem 2.5rem;display:flex;flex-direction:column;gap:0.8rem;flex:1;">
               <h3 style="font-family:var(--font-heading);font-size:1.35rem;color:var(--color-darker);line-height:1.3;">PDRN de Salmón</h3>
               <div style="width:35px;height:1px;background:var(--color-gold);"></div>
               <p style="font-family:var(--font-body);font-size:0.88rem;color:#6b6560;line-height:1.75;flex:1;">Tratamiento regenerativo avanzado que estimula la reparación celular, mejora la firmeza e hidratación y devuelve luminosidad natural a la piel desde las primeras sesiones.</p>
-              <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+el+PDRN+de+Salm%C3%B3n+antiage" class="btn btn-ghost" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:0.5rem;">Agendar consulta</a>
+              <div class="pago-meta">
+                <p class="pago-precio" data-pago-precio="pdrn-antiage"></p>
+                <p class="pago-nota" data-pago-nota="pdrn-antiage"></p>
+              </div>
+              <div class="pago-actions">
+                <button type="button" class="btn btn-primary" data-pago="pdrn-antiage">Pagar y reservar</button>
+                <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+el+PDRN+de+Salm%C3%B3n+antiage" class="btn btn-ghost" target="_blank" rel="noopener">Agendar consulta</a>
+              </div>
             </div>
           </article>
 
           <article class="stagger-item" style="background:var(--color-light);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;">
             <div style="width:100%;height:220px;overflow:hidden;background:var(--color-darker);">
-              <img data-src="assets/images/Servicios/Depilaci%C3%B3n%20L%C3%A1ser/L%C3%A1ser%20CO2.webp" src="assets/images/Servicios/Depilaci%C3%B3n%20L%C3%A1ser/L%C3%A1ser%20CO2.webp" alt="Láser CO2 para reducción de cicatrices y marcas de acné en Cancún — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
+              <img data-src="assets/images/Servicios/Anti-Age/Exosomas.webp" src="assets/images/Servicios/Anti-Age/Exosomas.webp" alt="Exosomas — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
+            </div>
+            <div style="padding:2rem 2rem 2.5rem;display:flex;flex-direction:column;gap:0.8rem;flex:1;">
+              <h3 style="font-family:var(--font-heading);font-size:1.35rem;color:var(--color-darker);line-height:1.3;">Exosomas</h3>
+              <div style="width:35px;height:1px;background:var(--color-gold);"></div>
+              <p style="font-family:var(--font-body);font-size:0.88rem;color:#6b6560;line-height:1.75;flex:1;">Tratamiento anti-age con exosomas AGF en cuatro protocolos: Capillary, Regenerativo, Pink despigmentante y Biomask para cicatrices y heridas.</p>
+              <div class="pago-meta">
+                <p class="pago-precio" data-pago-precio="exosomas"></p>
+                <p class="pago-nota" data-pago-nota="exosomas"></p>
+              </div>
+              <div class="pago-actions">
+                <button type="button" class="btn btn-primary" data-pago="exosomas">Pagar y reservar</button>
+                <a href="https://wa.me/529842660085?text=Hola%2C+me+interesan+los+exosomas" class="btn btn-ghost" target="_blank" rel="noopener">Agendar consulta</a>
+              </div>
+            </div>
+          </article>
+
+
+          <article class="stagger-item" style="background:var(--color-light);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;">
+            <div style="width:100%;height:220px;overflow:hidden;background:var(--color-darker);">
+              <img data-src="assets/images/Servicios/Depilaci%C3%B3n%20L%C3%A1ser/L%C3%A1ser%20CO2.webp?v=2" src="assets/images/Servicios/Depilaci%C3%B3n%20L%C3%A1ser/L%C3%A1ser%20CO2.webp?v=2" alt="Láser CO2 para reducción de cicatrices y marcas de acné en Cancún — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
             </div>
             <div style="padding:2rem 2rem 2.5rem;display:flex;flex-direction:column;gap:0.8rem;flex:1;">
               <h3 style="font-family:var(--font-heading);font-size:1.35rem;color:var(--color-darker);line-height:1.3;">Láser CO2</h3>
               <div style="width:35px;height:1px;background:var(--color-gold);"></div>
               <p style="font-family:var(--font-body);font-size:0.88rem;color:#6b6560;line-height:1.75;flex:1;">Recupera una piel más lisa y uniforme: tratamiento ideal para disminuir cicatrices, marcas de acné y renovar tu piel profundamente.</p>
-              <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+el+L%C3%A1ser+CO2" class="btn btn-ghost" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:0.5rem;">Agendar consulta</a>
+              <div class="pago-meta">
+                <p class="pago-precio" data-pago-precio="laser-co2"></p>
+                <p class="pago-nota" data-pago-nota="laser-co2"></p>
+              </div>
+              <div class="pago-actions">
+                <button type="button" class="btn btn-primary" data-pago="laser-co2">Pagar y reservar</button>
+                <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+el+L%C3%A1ser+CO2" class="btn btn-ghost" target="_blank" rel="noopener">Agendar consulta</a>
+              </div>
             </div>
           </article>
 
@@ -342,7 +624,14 @@
               <h3 style="font-family:var(--font-heading);font-size:1.35rem;color:var(--color-darker);line-height:1.3;">Hidrolipoescultura</h3>
               <div style="width:35px;height:1px;background:var(--color-gold);"></div>
               <p style="font-family:var(--font-body);font-size:0.88rem;color:#6b6560;line-height:1.75;flex:1;">Ideal para reducir grasa localizada y reafirmar la piel sin cirugía. Resultados visibles, seguros y progresivos para esculpir tu figura de forma natural.</p>
-              <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+la+Hidrolipoescultura" class="btn btn-ghost" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:0.5rem;">Agendar consulta</a>
+              <div class="pago-meta">
+                <p class="pago-precio" data-pago-precio="hidrolipoescultura"></p>
+                <p class="pago-nota" data-pago-nota="hidrolipoescultura"></p>
+              </div>
+              <div class="pago-actions">
+                <button type="button" class="btn btn-primary" data-pago="hidrolipoescultura">Pagar y reservar</button>
+                <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+la+Hidrolipoescultura" class="btn btn-ghost" target="_blank" rel="noopener">Agendar consulta</a>
+              </div>
             </div>
           </article>
 
@@ -354,7 +643,14 @@
               <h3 style="font-family:var(--font-heading);font-size:1.35rem;color:var(--color-darker);line-height:1.3;">Enzimas</h3>
               <div style="width:35px;height:1px;background:var(--color-gold);"></div>
               <p style="font-family:var(--font-body);font-size:0.88rem;color:#6b6560;line-height:1.75;flex:1;">Cóctel de 3 enzimas poderosas que eliminan grasa localizada y tensan la piel al mismo tiempo, de manera rápida y efectiva.</p>
-              <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+el+tratamiento+de+Enzimas" class="btn btn-ghost" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:0.5rem;">Agendar consulta</a>
+              <div class="pago-meta">
+                <p class="pago-precio" data-pago-precio="enzimas"></p>
+                <p class="pago-nota" data-pago-nota="enzimas"></p>
+              </div>
+              <div class="pago-actions">
+                <button type="button" class="btn btn-primary" data-pago="enzimas">Pagar y reservar</button>
+                <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+el+tratamiento+de+Enzimas" class="btn btn-ghost" target="_blank" rel="noopener">Agendar consulta</a>
+              </div>
             </div>
           </article>
 
@@ -366,7 +662,14 @@
               <h3 style="font-family:var(--font-heading);font-size:1.35rem;color:var(--color-darker);line-height:1.3;">Maderoterapia y Drenaje Linfático</h3>
               <div style="width:35px;height:1px;background:var(--color-gold);"></div>
               <p style="font-family:var(--font-body);font-size:0.88rem;color:#6b6560;line-height:1.75;flex:1;">Moldea tu cuerpo, libera toxinas y siente la diferencia: belleza, bienestar y armonía en cada sesión.</p>
-              <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+la+Maderoterapia+y+Drenaje+Linf%C3%A1tico" class="btn btn-ghost" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:0.5rem;">Agendar consulta</a>
+              <div class="pago-meta">
+                <p class="pago-precio" data-pago-precio="maderoterapia-drenaje"></p>
+                <p class="pago-nota" data-pago-nota="maderoterapia-drenaje"></p>
+              </div>
+              <div class="pago-actions">
+                <button type="button" class="btn btn-primary" data-pago="maderoterapia-drenaje">Pagar y reservar</button>
+                <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+la+Maderoterapia+y+Drenaje+Linf%C3%A1tico" class="btn btn-ghost" target="_blank" rel="noopener">Agendar consulta</a>
+              </div>
             </div>
           </article>
 
@@ -385,27 +688,60 @@
         </div>
         <div class="grid stagger-group" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2.5rem;">
 
-                    <article class="stagger-item" style="background:var(--color-light);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;">
+          <article class="stagger-item" style="background:var(--color-light);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;">
             <div style="width:100%;height:220px;overflow:hidden;background:var(--color-darker);">
-              <img data-src="assets/images/Servicios/Depilaci%C3%B3n%20L%C3%A1ser/Depilacion_corporal.webp" src="assets/images/Servicios/Depilaci%C3%B3n%20L%C3%A1ser/Depilacion_corporal.webp" alt="Depilación láser corporal Hairmax Ultra 4K en Cancún — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
+              <img data-src="assets/images/Servicios/Depilaci%C3%B3n%20L%C3%A1ser/Depilaci%C3%B3n%20Cuerpo%20Completo.webp" src="assets/images/Servicios/Depilaci%C3%B3n%20L%C3%A1ser/Depilaci%C3%B3n%20Cuerpo%20Completo.webp" alt="Depilación láser cuerpo completo Hairmax Ultra 4K en Cancún — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
             </div>
             <div style="padding:2rem 2rem 2.5rem;display:flex;flex-direction:column;gap:0.8rem;flex:1;">
-              <h3 style="font-family:var(--font-heading);font-size:1.35rem;color:var(--color-darker);line-height:1.3;">Depilación Láser Corporal</h3>
+              <h3 style="font-family:var(--font-heading);font-size:1.35rem;color:var(--color-darker);line-height:1.3;">Depilación Láser Cuerpo Completo</h3>
               <div style="width:35px;height:1px;background:var(--color-gold);"></div>
-              <p style="font-family:var(--font-body);font-size:0.88rem;color:#6b6560;line-height:1.75;flex:1;">Eliminación definitiva del vello en piernas, axilas, bikini, zona íntima, brazos y espalda. Tecnología Hairmax Ultra 4K con 4 longitudes de onda para resultados rápidos y prácticamente sin dolor.</p>
-              <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+la+depilaci%C3%B3n+l%C3%A1ser+corporal" class="btn btn-ghost" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:0.5rem;">Agendar consulta</a>
+              <p style="font-family:var(--font-body);font-size:0.88rem;color:#6b6560;line-height:1.75;flex:1;">Paquetes de 6 o 12 sesiones para todo el cuerpo con tecnología Hairmax Ultra 4K. La especialista valora tu caso en consulta y confirma contigo el plan que mejor se adapta a ti.</p>
+              <div class="pago-meta">
+                <p class="pago-precio" data-pago-precio="depilacion-cuerpo-completo"></p>
+                <p class="pago-nota" data-pago-nota="depilacion-cuerpo-completo"></p>
+              </div>
+              <div class="pago-actions">
+                <button type="button" class="btn btn-primary" data-pago="depilacion-cuerpo-completo">Pagar y reservar</button>
+                <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+la+depilaci%C3%B3n+l%C3%A1ser+cuerpo+completo" class="btn btn-ghost" target="_blank" rel="noopener">Agendar consulta</a>
+              </div>
             </div>
           </article>
 
           <article class="stagger-item" style="background:var(--color-light);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;">
             <div style="width:100%;height:220px;overflow:hidden;background:var(--color-darker);">
-              <img data-src="assets/images/Servicios/Depilaci%C3%B3n%20L%C3%A1ser/Depilacion_facial.webp" src="assets/images/Servicios/Depilaci%C3%B3n%20L%C3%A1ser/Depilacion_facial.webp" alt="Depilación láser facial en Cancún — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
+              <img data-src="assets/images/Servicios/Depilaci%C3%B3n%20L%C3%A1ser/Depilacion_corporal.webp?v=2" src="assets/images/Servicios/Depilaci%C3%B3n%20L%C3%A1ser/Depilacion_corporal.webp?v=2" alt="Depilación láser corporal Hairmax Ultra 4K en Cancún — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
+            </div>
+            <div style="padding:2rem 2rem 2.5rem;display:flex;flex-direction:column;gap:0.8rem;flex:1;">
+              <h3 style="font-family:var(--font-heading);font-size:1.35rem;color:var(--color-darker);line-height:1.3;">Depilación Láser Corporal</h3>
+              <div style="width:35px;height:1px;background:var(--color-gold);"></div>
+              <p style="font-family:var(--font-body);font-size:0.88rem;color:#6b6560;line-height:1.75;flex:1;">Eliminación definitiva del vello en piernas, axilas, bikini, zona íntima, brazos y espalda. Tecnología Hairmax Ultra 4K con 4 longitudes de onda para resultados rápidos y prácticamente sin dolor.</p>
+              <div class="pago-meta">
+                <p class="pago-precio" data-pago-precio="depilacion-corporal"></p>
+                <p class="pago-nota" data-pago-nota="depilacion-corporal"></p>
+              </div>
+              <div class="pago-actions">
+                <button type="button" class="btn btn-primary" data-pago="depilacion-corporal">Pagar y reservar</button>
+                <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+la+depilaci%C3%B3n+l%C3%A1ser+corporal" class="btn btn-ghost" target="_blank" rel="noopener">Agendar consulta</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="stagger-item" style="background:var(--color-light);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;">
+            <div style="width:100%;height:220px;overflow:hidden;background:var(--color-darker);">
+              <img data-src="assets/images/Servicios/Depilaci%C3%B3n%20L%C3%A1ser/Depilacion_facial.webp?v=2" src="assets/images/Servicios/Depilaci%C3%B3n%20L%C3%A1ser/Depilacion_facial.webp?v=2" alt="Depilación láser facial en Cancún — Pura Estética" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;" loading="lazy" />
             </div>
             <div style="padding:2rem 2rem 2.5rem;display:flex;flex-direction:column;gap:0.8rem;flex:1;">
               <h3 style="font-family:var(--font-heading);font-size:1.35rem;color:var(--color-darker);line-height:1.3;">Depilación Láser Facial</h3>
               <div style="width:35px;height:1px;background:var(--color-gold);"></div>
               <p style="font-family:var(--font-body);font-size:0.88rem;color:#6b6560;line-height:1.75;flex:1;">Depilación precisa en rostro, labio superior, mentón, patillas y otras zonas faciales. Tecnología alemana adaptada para pieles sensibles con resultados duraderos desde las primeras sesiones.</p>
-              <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+la+depilaci%C3%B3n+l%C3%A1ser+facial" class="btn btn-ghost" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:0.5rem;">Agendar consulta</a>
+              <div class="pago-meta">
+                <p class="pago-precio" data-pago-precio="depilacion-facial"></p>
+                <p class="pago-nota" data-pago-nota="depilacion-facial"></p>
+              </div>
+              <div class="pago-actions">
+                <button type="button" class="btn btn-primary" data-pago="depilacion-facial">Pagar y reservar</button>
+                <a href="https://wa.me/529842660085?text=Hola%2C+me+interesa+la+depilaci%C3%B3n+l%C3%A1ser+facial" class="btn btn-ghost" target="_blank" rel="noopener">Agendar consulta</a>
+              </div>
             </div>
           </article>
 
@@ -509,9 +845,11 @@
     <span>WhatsApp</span>
   </a>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+  <script src="assets/vendor/gsap.min.js?v=1" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js?v=1" defer></script>
+  <script src="assets/vendor/swiper-bundle.min.js?v=1" defer></script>
+  <script src="assets/js/pagos-data.js?v=2" data-cfasync="false" integrity="sha384-Z+ihud64ZsyAfIZbLxYNJbNk109LyUjtwqi+WrcOUZHP87bkosm+OYY76zZlsMyX" defer></script>
+  <script src="assets/js/pagos.js?v=5" data-cfasync="false" integrity="sha384-Lb0BGmzdVV9hjg1P5aWk2N59MRfv+DKUFoI7xPk93xmZBA2TCCc859Jx2M9f+nuO" defer></script>
   <script type="module" src="assets/js/main.js?v=3" defer></script>
 </body>
 </html>
