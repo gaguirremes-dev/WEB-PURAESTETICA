@@ -1,0 +1,35 @@
+#!/bin/sh
+# pre-push — red de seguridad antes de subir a GitHub (que luego se despliega con cPanel).
+# Activar (local a este clon):   git config core.hooksPath tools/githooks
+# Desactivar:                    git config --unset core.hooksPath
+# Saltar una vez:                git push --no-verify
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "AVISO pre-push: 'node' no esta instalado; no se pudieron verificar SRI ni links de pago. Push permitido." >&2
+  exit 0
+fi
+
+cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)" || exit 0
+
+fail=0
+
+if ! node tools/update-sri.js --check; then
+  echo "" >&2
+  echo "BLOQUEADO: los hashes SRI de servicios.html no coinciden con assets/js/pagos*.js." >&2
+  fail=1
+fi
+
+if ! node tools/check-site.js --local; then
+  echo "" >&2
+  echo "BLOQUEADO: tools/check-site.js --local reporto FAIL (links de pago, hashes o hosts)." >&2
+  fail=1
+fi
+
+if [ "$fail" -ne 0 ]; then
+  echo "" >&2
+  echo "Que hacer: ejecuta node tools/update-sri.js, revisa y, si el cambio fue intencional," >&2
+  echo "node tools/check-site.js --update-baseline; para saltarte la revision: git push --no-verify" >&2
+  exit 1
+fi
+
+exit 0

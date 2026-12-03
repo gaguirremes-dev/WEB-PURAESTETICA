@@ -1,0 +1,46 @@
+{
+  "_aviso": "Generado por: node tools/check-site.js --update-baseline. No editar a mano.",
+  "generated": "2026-12-03T02:05:45.953Z",
+  "pagosDataSha256": "1013c948231703be3bb3bedccb4c9ec6b4cfbad5b1049698a845f96ff1608d21",
+  "pagosJsSha256": "7663cf0db64cdef5d0f9ac92bbc682a6aad9b55a7235ec9504b71cad6792215e",
+  "linkCount": 47,
+  "serviceCount": 23,
+  "whatsapp": "529842660085",
+  "allowedHosts": [
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "home.inai.org.mx",
+    "instagram.com",
+    "maps.app.goo.gl",
+    "maps.google.com",
+    "puraestetica.com",
+    "schema.org",
+    "wa.me",
+    "www.google.com",
+    "www.instagram.com",
+    "www.puraestetica.com",
+    "www.schema.org"
+  ],
+  "pages": [
+    "index.html",
+    "servicios.html",
+    "nosotros.html",
+    "nuestro-trabajo.html",
+    "contacto.html",
+    "privacidad.html",
+    "aviso-legal.html"
+  ],
+  "scriptSha256": {
+    "assets/js/animations.js": "05d65729dc56051bf1af20d2d5e1161ac0e0e9dc7b8f4e898919586dcc14e381",
+    "assets/js/forms.js": "63bbc2b2376cf6e84d1bc52f2b0f3a635199c98e50c9b51b75aa1ee8ff03c111",
+    "assets/js/lazyload.js": "84826a237f26013ac46dc5738ca3a3e62b67c2635e72e62c10de9b8a8dc6699f",
+    "assets/js/main.js": "0dc806f8aec6b94e08a9c0df57f3b66c3dc7a9191a68ad8be2cac83a3a2741ac",
+    "assets/js/seo.js": "cd291f5aa9b0fc7d8dcbb28d82d856141351895a516135052dc15c13441b3c98",
+    "assets/js/sliders.js": "0fb655af02510cbdc54880c1299e28041d4e2f67a31c3c2c159edc962858d50e",
+    "assets/js/smooth-scroll.js": "69819ad3de3719a86d53c02bff4388d24f444149d2928b340b3c3d51c17bc5af",
+    "assets/js/trabajo-tabs.js": "ffbe940854c93604414bc43b1f2501a9a5b4d0d0fd18c8b8cb5d823ae8ea5c5d",
+    "assets/vendor/ScrollTrigger.min.js": "ad33c2df9ada8a663c2147357828f980d0b7ca731ef33eb3c6e4f327c3b2cda5",
+    "assets/vendor/gsap.min.js": "28033e449a31ebcc396e5be8b13b63152bf03094288fb5867034321927bce087",
+    "assets/vendor/swiper-bundle.min.js": "985f1224c0eeec99d367a9db35e58e44b21e7eb9ce45831b15b4c108e41fd97f"
+  }
+}
